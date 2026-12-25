@@ -5,7 +5,7 @@
 package mycompany.controller;
 
 import mycompany.model.Pengeluaran;
-import mycompany.service.LayananPengeluaran;
+import mycompany.service.LayananPengeluaranInterface;
 import mycompany.Interface.PengeluaranInterface;
 
 /**
@@ -16,9 +16,9 @@ import java.util.List;
 
 public class PengeluaranController {
 
-    private final LayananPengeluaran layanan;
+    private final LayananPengeluaranInterface layanan;
 
-    public PengeluaranController(LayananPengeluaran l) {
+    public PengeluaranController(LayananPengeluaranInterface l) {
         layanan = l;
     }
 
