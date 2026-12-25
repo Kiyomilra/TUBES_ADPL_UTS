@@ -4,13 +4,10 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
 import mycompany.api.KategoriApi;
+import mycompany.api.PengeluaranApi;
 
 import mycompany.Interface.KategoriInterface;
 import mycompany.Interface.PengeluaranInterface;
-import mycompany.Interface.Implementasi.PengeluaranIMP;
-
-import mycompany.db.Database;
-import mycompany.db.KoneksiDatabase;
 
 import mycompany.service.LayananKategori;
 import mycompany.service.LayananPengeluaran;
@@ -27,14 +24,11 @@ public class Main {
         SwingUtilities.invokeLater(() -> {
             try {
 
-                // Koneksi database sementara untuk Pengeluaran
-                Database koneksi = new KoneksiDatabase();
-
                 // Kategori menggunakan REST API
                 KategoriInterface rk = new KategoriApi();
 
-                // Pengeluaran masih menggunakan JDBC
-                PengeluaranInterface rp = new PengeluaranIMP(koneksi);
+                // Pengeluaran menggunakan REST API
+                PengeluaranInterface rp = new PengeluaranApi();
 
                 // Membuat layanan
                 LayananKategori lk = new LayananKategori(rk);

@@ -34,9 +34,9 @@ public class KategoriApi implements KategoriInterface {
             daftar.add(new Kategori(
                     item.get("id").asInt(),
                     item.get("namaKategori").asText(),
-                    item.get("deskripsi").isNull()
+                    item.path("deskripsi").isNull()
                     ? null
-                    : item.get("deskripsi").asText()
+                    : item.path("deskripsi").asText()
             ));
         }
 
