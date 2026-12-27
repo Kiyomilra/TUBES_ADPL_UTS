@@ -19,6 +19,7 @@ public class MainFrame extends JFrame {
 
         tab.addTab("Dashboard", d);
         tab.addTab("Pengeluaran", new PengeluaranPanel(p, k));
+        tab.addTab("Laporan", new LaporanPanel(p));
 
         tab.addChangeListener(e -> {
             if (tab.getSelectedIndex() == 0) {
